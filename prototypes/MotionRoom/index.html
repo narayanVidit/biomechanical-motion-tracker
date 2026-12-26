@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motion Room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101717;color:#e4eddf;font:15px "Segoe UI",sans-serif}main{max-width:1200px;margin:auto;padding:28px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font:500 clamp(32px,5vw,56px) Georgia,serif;margin:0}h2{font-size:16px;margin:0 0 14px}.layout{display:grid;grid-template-columns:2fr minmax(280px,1fr);gap:18px;margin-top:20px}section,aside{background:#182222;border:1px solid #354443;border-radius:12px;padding:18px}canvas{width:100%;height:430px;display:block;touch-action:none;cursor:grab}small,p{color:#b6c4be}small{font-size:13px}button{background:#d7e8cf;color:#152421;padding:10px 14px;border:none;border-radius:5px;cursor:pointer}button:disabled{opacity:.4}b{font-variant-numeric:tabular-nums}.metric{font-size:44px;font-weight:500}hr{border:0;border-top:1px solid #354443;margin:18px 0}.quats{margin-top:16px}table{width:100%;text-align:right;font:14px monospace;border-collapse:collapse}th,td{padding:8px 0}th:first-child,td:first-child{text-align:left}.chest{color:#62d8ca}.arm{color:#ffc474}#msg{min-height:36px} @media(max-width:760px){main{padding:12px}.layout{grid-template-columns:1fr}canvas{height:340px}}
+</style><main><header><h1>Motion Room</h1><small>Right shoulder tracker</small></header>
+<div class="layout"><section><div class="row"><h2>Segment motion</h2><small>Drag to orbit</small></div><canvas id="view" aria-label="3D torso and right upper arm"></canvas><div class="row"><b class="chest" id="chest">Chest · waiting</b><b class="arm" id="arm">Arm · waiting</b></div></section>
+<aside><h2>Shoulder elevation</h2><b id="angle" class="metric">—</b><p>Upper arm relative to torso</p><hr><div class="row"><span>Total relative rotation</span><b id="rotation">—</b></div><p id="mag">Phone heading · waiting</p><hr><h2>Mount calibration</h2><p id="guide"></p><button id="capture">Capture upright</button><p id="msg" role="status"></p></aside></div>
+<section class="quats"><h2>Quaternions</h2><table><thead><tr><th>Frame</th><th>w</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody id="values"></tbody></table><small id="frame"></small></section></main>
+<script>
+const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d');
+const I=[1,0,0,0],add=(a,b)=>a.map((v,i)=>v+b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function rotate(q,v){const u=q.slice(1),t=cross(u,v).map(x=>2*x);return add(add(v,t.map(x=>q[0]*x)),cross(u,t))}
+let orbit=.35,drag=null,segments=null,stage=0;
+canvas.onpointerdown=e=>{drag=e.clientX;canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag!==null){orbit+=(e.clientX-drag)*.012;drag=e.clientX;draw()}};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const torso=segments?.[0]||I,arm=segments?.[1]||I,items=[];
+ function project([x,y,z]){let a=x*Math.cos(orbit)-y*Math.sin(orbit),d=x*Math.sin(orbit)+y*Math.cos(orbit),s=Math.min(w*.58,h*.64)/(1.95-d*.24);return [w*.48+s*a,h*.55-s*(z+.22*d),d,s]}
+ function line(a,b,color,width){let A=project(a),B=project(b);items.push([(A[2]+B[2])/2,()=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}])}
+ function sphere(p,r,c){let [x,y,d,s]=project(p),R=r*s;items.push([d+.015,()=>{let g=ctx.createRadialGradient(x-R*.35,y-R*.4,0,x,y,R);g.addColorStop(0,'#ffffed');g.addColorStop(.4,c);g.addColorStop(1,'#263333');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,2*Math.PI);ctx.fill()}])}
+ const t=v=>rotate(torso,v),shoulder=t([.57,0,.43]),end=add(shoulder,rotate(arm,[0,0,-1])),upper=add(shoulder,rotate(arm,[0,0,-.56]));
+ const outline=[[-.57,0,.43],[.57,0,.43],[.36,0,-.62],[-.36,0,-.62]];
+ outline.forEach((v,i)=>line(t(v),t(outline[(i+1)%4]),'#71938a',3));
+ line(t([0,0,-.62]),t([0,0,.55]),'#71938a',3);line(shoulder,end,'#d5a55f',7);
+ sphere(t([0,.08,.14]),.14,'#59c9b9');sphere(upper,.12,'#f4b663');sphere(shoulder,.06,'#d5dace');sphere(end,.06,'#d5dace');
+ // The small forward markers make axial twists visible on a round sensor.
+ line(upper,add(upper,rotate(arm,[0,.28,0])),'#ffc474',4);
+ line(t([0,.08,.14]),t([0,.34,.14]),'#62d8ca',4);
+ items.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());if(!segments){ctx.fillStyle='#b6c4be';ctx.fillText('Reference pose',12,h-12)}
+}
+function render(s){
+ segments=s.segments;stage=s.stage;draw();
+ $('chest').textContent='Chest · '+(s.live[0]?'live':'waiting');$('arm').textContent='Arm · '+(s.live[1]?'live':'waiting');
+ $('mag').textContent='Phone heading · '+(!s.live[1]?'waiting':s.magnetic?'magnetic correction active':'gyro only');
+ $('angle').textContent=segments?s.elevation.toFixed(1)+'°':'—';$('rotation').textContent=segments?s.rotation.toFixed(1)+'°':'—';
+ $('guide').textContent=['Stand upright with your right arm resting against your side. Hold still.','Keep your arm against your torso. Bow forward together about 30° and hold.','Calibration complete. Return upright and move your right arm.'][stage];
+ $('capture').textContent=['Capture upright','Capture bow','Recalibrate'][stage];$('capture').disabled=!s.live.every(Boolean);
+ $('values').replaceChildren();const qs=segments||s.raw;
+ for(const [name,q] of [['Chest',qs[0]],['Upper arm',qs[1]],['Arm relative to chest',s.relative]]){
+ const tr=$('values').insertRow();[name,...(q?q.map(x=>x.toFixed(3)):['—','—','—','—'])].forEach(v=>tr.insertCell().textContent=v)}
+ $('frame').textContent=segments?'Calibrated segment rotations relative to upright.':'Individual sensor frames. Joint readings require two calibrated, time-matched streams.';
+}
+$('capture').onclick=async()=>{try{const r=await fetch(stage===1?'/bow':'/neutral',{method:'POST'});$('msg').textContent=r.ok?'Pose captured.':await r.text()}catch{$('msg').textContent='Receiver disconnected.'}};
+async function poll(){try{const r=await fetch('/state');render(await r.json())}catch{render({segments:null,stage:0,live:[false,false],raw:[null,null]});$('msg').textContent='Receiver disconnected.'}setTimeout(poll,32)}
+window.onresize=draw;poll();
+</script></html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c2023"><title>TSC · Arm tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c2023;color:#eff7f4;font:16px "Segoe UI",system-ui,sans-serif}
+main{max-width:550px;margin:auto;padding:clamp(20px,5vw,36px)}header{color:#9fbab7;border-bottom:1px solid #365253;padding-bottom:16px;letter-spacing:.08em}
+h1{font-size:clamp(36px,9vw,54px);line-height:1.05;margin:32px 0 8px}p{color:#c0d2d0;line-height:1.5}
+section{background:#143034;border-radius:16px;margin:14px 0;padding:18px}h2{font-size:17px;margin:0 0 14px}small{color:#aac3c0;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.grid span{font-size:13px;color:#adc7c2}.grid b{display:block;font-size:clamp(20px,6vw,32px);color:white;font-variant-numeric:tabular-nums}
+button{background:#98efd4;color:#092825;border:0;border-radius:12px;padding:16px;width:100%;font:700 18px system-ui}button:disabled{opacity:.6}footer{color:#b9cfca;font-size:14px;margin-top:18px}#status{min-height:3em}
+</style><main><header>TSC / MOTION TRACKER</header><h1>Right arm</h1>
+<p id="status" role="status">Ready. Keep this page open while recording.</p>
+<section><h2>Acceleration <small>· m/s² with gravity</small></h2><div class="grid" id="acc"></div></section>
+<section><h2>Rotation rate <small>· °/s</small></h2><div class="grid" id="rot"></div></section>
+<button id="toggle">Start streaming</button><footer><strong id="count">0</strong> samples received by laptop · <span id="rate">0</span> Hz</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+function axes(id,names){return names.map(name=>{
+  const label=document.createElement('span'), value=document.createElement('b');
+  label.textContent=name;value.textContent='—';label.append(value);el(id).append(label);return value;
+});}
+const cells=[...axes('acc',['X','Y','Z']),...axes('rot',['α','β','γ'])];
+let session=null;
+function stop(message){
+  if(!session)return;
+  clearInterval(session.timer);session.controller.abort();session=null;
+  window.removeEventListener('devicemotion',motion);
+  el('toggle').textContent='Start streaming';el('rate').textContent='0';el('status').textContent=message;
+}
+function motion(e){
+  const s=session;if(!s)return;
+  const a=e.accelerationIncludingGravity,g=e.rotationRate;
+  const values=[a?.x,a?.y,a?.z,g?.alpha,g?.beta,g?.gamma];
+  if(!values.every(Number.isFinite))return;
+  const now=performance.now();
+  s.last=now;s.queue.push([++s.seq,e.timeStamp,...values]);
+  if(s.queue.length>256){stop('Laptop is falling behind. Check Wi-Fi and start again.');return;}
+  if(now-s.paint>100){values.forEach((v,i)=>cells[i].textContent=v.toFixed(1));s.paint=now;}
+}
+async function flush(s){
+  if(session!==s)return;
+  const now=performance.now();
+  if(now-s.last>3500){stop('No complete accelerometer and gyroscope samples. Check motion permissions and keep this tab visible.');return;}
+  if(s.busy){if(now-s.sent>4000)stop('Laptop stopped responding. Check TSC-Tracker Wi-Fi and restart.');return;}
+  if(!s.queue.length)return;
+  s.busy=true;s.sent=now;const batch=s.queue.splice(0);
+  try{
+    const response=await fetch('/samples',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(batch),signal:s.controller.signal});
+    if(!response.ok||Number(await response.text())!==batch.length)throw Error();
+    if(session!==s)return;
+    s.acked+=batch.length;el('count').textContent=s.acked;el('status').textContent='Streaming to laptop. Keep the screen on.';
+    if(now-s.mark>=1000){el('rate').textContent=Math.round(1000*(s.seq-s.prev)/(now-s.mark));s.mark=now;s.prev=s.seq;}
+  }catch{if(session===s)stop('Connection lost. Check laptop receiver and Wi-Fi, then start again.');}
+  finally{s.busy=false;}
+}
+el('toggle').onclick=async()=>{
+  if(session){stop('Stopped. The laptop has saved the acknowledged samples.');return;}
+  el('toggle').disabled=true;
+  try{
+    if(!isSecureContext)throw Error('Open the trusted HTTPS address printed on your laptop.');
+    if(!window.DeviceMotionEvent)throw Error('Motion sensors unavailable in this browser.');
+    if(typeof DeviceMotionEvent.requestPermission==='function' && await DeviceMotionEvent.requestPermission()!=='granted')throw Error('Motion permission was denied.');
+    const now=performance.now();
+    session={queue:[],controller:new AbortController(),seq:0,acked:0,last:now,mark:now,prev:0,paint:0,busy:false};
+    const s=session;s.timer=setInterval(()=>flush(s),60);
+    window.addEventListener('devicemotion',motion);el('count').textContent='0';el('toggle').textContent='Stop streaming';el('status').textContent='Waiting for both sensors…';
+  }catch(err){el('status').textContent=err.message;}
+  finally{el('toggle').disabled=false;}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('Paused because the page was hidden. Tap Start streaming to resume.');});
+</script></html>
