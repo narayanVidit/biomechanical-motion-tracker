@@ -45,7 +45,7 @@ SensorPlots chestPlots=new SensorPlots();
 public void settings() { size(1440, 864, P3D); smooth(2); }
 
 public void setup() {
-  surface.setTitle("TSC Project | Stable UDP receiver");
+  surface.setTitle("Biomechanical Motion Tracker | Stable UDP receiver");
   surface.setResizable(true);
   frameRate(60);
   textFont(createFont("SansSerif", 18));

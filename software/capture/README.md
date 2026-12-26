@@ -1,6 +1,6 @@
-# TSC motion capture
+# Motion capture and reconstruction
 
-This is the separate recording and editing workflow for the motion tracker. The Processing sketch provides a live preview. The recorder uses the same chest firmware and HyperIMU settings.
+Use the Python recorder to save a motion session, synchronize it with video and reconstruct the movement in Blender. For a live view without recording, use the [Processing dashboard](../../docs/setup.md). Both receivers use the same chest firmware and HyperIMU settings. Run one receiver at a time.
 
 ## At the treadmill
 

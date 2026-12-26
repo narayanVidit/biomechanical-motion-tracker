@@ -32,7 +32,7 @@ void drawDashboard(long now) {
   noLights();
   hint(DISABLE_DEPTH_TEST);
 
-  dashboardText("TSC Project",24,47,32,color(240,246,252));
+  dashboardText("Biomechanical Motion Tracker",24,47,32,color(240,246,252));
   dashboardText("Chest unit battery",1220,31,14,color(161,181,200));
   dashboardText(chestOnline ? nf(voltage,1,2)+" V" : "— V",1220,62,29,color(114,224,206));
   dashboardText("Under load",1371,60,14,color(161,181,200));
