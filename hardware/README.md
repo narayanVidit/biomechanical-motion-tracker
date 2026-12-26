@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Firmware setup](../docs/setup.md) · [Assembly animation](../assembly/Tracker_Assembly.mp4)
 
-The wearable uses one chest electronics module. The demonstration paired it with a smartphone on the right upper arm. The separate arm enclosure records the earlier wired-sensor design.
+The tracker pairs a chest module with a smartphone on the right upper arm. The separate arm enclosure belongs to an earlier design that used a wired sensor.
 
 ## Print files
 
@@ -43,7 +43,7 @@ The white PLA design had to fit a 150 × 150 × 150 mm build volume. At 147.88 m
 | 1 | Active buzzer with driver | Connection and calibration cues |
 | As fitted | White PLA shells, 25 mm straps, fasteners, inserts and 3.5 mm TRRS modules | Mounting and earlier cable interfaces |
 
-This is a functional inventory. The component estimate from the multi-sensor proposal would overstate the hardware used in the final demo. The assembly illustration omits electrical details. No verified PCB layout or complete electrical schematic is included.
+The table lists the components used in the treadmill trial. The assembly illustration omits electrical details. No verified PCB layout or complete electrical schematic is included.
 
 ## ESP32 pin map
 
