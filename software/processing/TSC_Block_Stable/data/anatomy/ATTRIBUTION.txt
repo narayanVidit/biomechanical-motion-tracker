@@ -1,0 +1,8 @@
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan.
+License: https://creativecommons.org/licenses/by-sa/2.1/jp/
+Source adaptation: OrganUI Skeleton by OrganUI, commit 120fc17278559057b37aff516eee89d263b604c6.
+Source model: https://github.com/organui/skeleton-3d/blob/120fc17278559057b37aff516eee89d263b604c6/public/models/skeleton.glb
+Source provenance: https://github.com/organui/skeleton-3d/blob/120fc17278559057b37aff516eee89d263b604c6/docs/MODEL_PROVENANCE.md
+Changes: converted GLB to OBJ, simplified meshes, mapped the anatomical axes,
+placed the right upper arm in the neutral pose, and separated three pivot groups.
+These adapted mesh assets and their material file remain CC BY-SA 2.1 Japan.

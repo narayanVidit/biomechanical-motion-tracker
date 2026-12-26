@@ -1,0 +1,411 @@
+{
+  "bones": [
+    {
+      "name": "pelvis",
+      "parent": null,
+      "head": [
+        0,
+        0,
+        0.936
+      ],
+      "tail": [
+        0,
+        0,
+        1.035
+      ]
+    },
+    {
+      "name": "chest",
+      "parent": "pelvis",
+      "head": [
+        0,
+        0,
+        1.035
+      ],
+      "tail": [
+        0,
+        0,
+        1.54
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "chest",
+      "head": [
+        0,
+        0,
+        1.566
+      ],
+      "tail": [
+        0,
+        0.005,
+        1.831
+      ]
+    },
+    {
+      "name": "upper_arm.R",
+      "parent": "chest",
+      "head": [
+        0.236,
+        0,
+        1.493
+      ],
+      "tail": [
+        0.279,
+        -0.004,
+        1.199
+      ]
+    },
+    {
+      "name": "forearm.R",
+      "parent": "upper_arm.R",
+      "head": [
+        0.279,
+        -0.004,
+        1.199
+      ],
+      "tail": [
+        0.291,
+        0.025,
+        0.963
+      ]
+    },
+    {
+      "name": "hand.R",
+      "parent": "forearm.R",
+      "head": [
+        0.291,
+        0.025,
+        0.963
+      ],
+      "tail": [
+        0.298,
+        0.039,
+        0.845
+      ]
+    },
+    {
+      "name": "thigh.R",
+      "parent": "pelvis",
+      "head": [
+        0.103,
+        0,
+        0.958
+      ],
+      "tail": [
+        0.139,
+        0.014,
+        0.525
+      ]
+    },
+    {
+      "name": "shin.R",
+      "parent": "thigh.R",
+      "head": [
+        0.139,
+        0.014,
+        0.525
+      ],
+      "tail": [
+        0.151,
+        -0.012,
+        0.114
+      ]
+    },
+    {
+      "name": "foot.R",
+      "parent": "shin.R",
+      "head": [
+        0.151,
+        -0.012,
+        0.114
+      ],
+      "tail": [
+        0.151,
+        0.13,
+        0.045
+      ]
+    },
+    {
+      "name": "upper_arm.L",
+      "parent": "chest",
+      "head": [
+        -0.236,
+        0,
+        1.493
+      ],
+      "tail": [
+        -0.279,
+        -0.004,
+        1.199
+      ]
+    },
+    {
+      "name": "forearm.L",
+      "parent": "upper_arm.L",
+      "head": [
+        -0.279,
+        -0.004,
+        1.199
+      ],
+      "tail": [
+        -0.291,
+        0.025,
+        0.963
+      ]
+    },
+    {
+      "name": "hand.L",
+      "parent": "forearm.L",
+      "head": [
+        -0.291,
+        0.025,
+        0.963
+      ],
+      "tail": [
+        -0.298,
+        0.039,
+        0.845
+      ]
+    },
+    {
+      "name": "thigh.L",
+      "parent": "pelvis",
+      "head": [
+        -0.103,
+        0,
+        0.958
+      ],
+      "tail": [
+        -0.139,
+        0.014,
+        0.525
+      ]
+    },
+    {
+      "name": "shin.L",
+      "parent": "thigh.L",
+      "head": [
+        -0.139,
+        0.014,
+        0.525
+      ],
+      "tail": [
+        -0.151,
+        -0.012,
+        0.114
+      ]
+    },
+    {
+      "name": "foot.L",
+      "parent": "shin.L",
+      "head": [
+        -0.151,
+        -0.012,
+        0.114
+      ],
+      "tail": [
+        -0.151,
+        0.13,
+        0.045
+      ]
+    }
+  ],
+  "mesh_parts": [
+    {
+      "bone": "pelvis",
+      "start": 0,
+      "count": 462
+    },
+    {
+      "bone": "head",
+      "start": 462,
+      "count": 462
+    },
+    {
+      "bone": "chest",
+      "start": 924,
+      "count": 462
+    },
+    {
+      "bone": "upper_arm.R",
+      "start": 1386,
+      "count": 462
+    },
+    {
+      "bone": "forearm.R",
+      "start": 1848,
+      "count": 462
+    },
+    {
+      "bone": "pelvis",
+      "start": 2310,
+      "count": 462
+    },
+    {
+      "bone": "thigh.R",
+      "start": 2772,
+      "count": 462
+    },
+    {
+      "bone": "shin.R",
+      "start": 3234,
+      "count": 462
+    },
+    {
+      "bone": "chest",
+      "start": 3696,
+      "count": 462
+    },
+    {
+      "bone": "upper_arm.L",
+      "start": 4158,
+      "count": 462
+    },
+    {
+      "bone": "forearm.L",
+      "start": 4620,
+      "count": 462
+    },
+    {
+      "bone": "pelvis",
+      "start": 5082,
+      "count": 462
+    },
+    {
+      "bone": "thigh.L",
+      "start": 5544,
+      "count": 462
+    },
+    {
+      "bone": "shin.L",
+      "start": 6006,
+      "count": 462
+    },
+    {
+      "bone": "hand.R",
+      "start": 6468,
+      "count": 434
+    },
+    {
+      "bone": "hand.R",
+      "start": 6902,
+      "count": 122
+    },
+    {
+      "bone": "hand.R",
+      "start": 7024,
+      "count": 122
+    },
+    {
+      "bone": "hand.R",
+      "start": 7146,
+      "count": 122
+    },
+    {
+      "bone": "hand.R",
+      "start": 7268,
+      "count": 122
+    },
+    {
+      "bone": "hand.R",
+      "start": 7390,
+      "count": 142
+    },
+    {
+      "bone": "foot.R",
+      "start": 7532,
+      "count": 902
+    },
+    {
+      "bone": "hand.L",
+      "start": 8434,
+      "count": 434
+    },
+    {
+      "bone": "hand.L",
+      "start": 8868,
+      "count": 122
+    },
+    {
+      "bone": "hand.L",
+      "start": 8990,
+      "count": 122
+    },
+    {
+      "bone": "hand.L",
+      "start": 9112,
+      "count": 122
+    },
+    {
+      "bone": "hand.L",
+      "start": 9234,
+      "count": 122
+    },
+    {
+      "bone": "hand.L",
+      "start": 9356,
+      "count": 142
+    },
+    {
+      "bone": "foot.L",
+      "start": 9498,
+      "count": 902
+    },
+    {
+      "bone": "chest",
+      "start": 10400,
+      "count": 1478
+    },
+    {
+      "bone": "pelvis",
+      "start": 11878,
+      "count": 902
+    },
+    {
+      "bone": "head",
+      "start": 12780,
+      "count": 1226
+    },
+    {
+      "bone": "upper_arm.R",
+      "start": 14006,
+      "count": 542
+    },
+    {
+      "bone": "forearm.R",
+      "start": 14548,
+      "count": 542
+    },
+    {
+      "bone": "thigh.R",
+      "start": 15090,
+      "count": 542
+    },
+    {
+      "bone": "shin.R",
+      "start": 15632,
+      "count": 542
+    },
+    {
+      "bone": "upper_arm.L",
+      "start": 16174,
+      "count": 542
+    },
+    {
+      "bone": "forearm.L",
+      "start": 16716,
+      "count": 542
+    },
+    {
+      "bone": "thigh.L",
+      "start": 17258,
+      "count": 542
+    },
+    {
+      "bone": "shin.L",
+      "start": 17800,
+      "count": 542
+    }
+  ]
+}

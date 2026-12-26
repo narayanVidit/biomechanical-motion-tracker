@@ -1,0 +1,3 @@
+TSC segmented male mannequin. Original geometry created for this project.
+The smooth shell surfaces and charcoal joints use separate materials.
+The torso and right arm are driven by the two calibrated IMU orientations.

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSC Motion Capture</title>
+<style>
+:root{color-scheme:dark;--bg:#0d151e;--panel:#15212d;--line:#2a3b4b;--text:#e9f1f9;--muted:#a9bdce;--teal:#86dfd4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px 'Segoe UI',system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:24px}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}h1{font-size:28px;margin:0}h2{font-size:17px;margin:0 0 12px}p{line-height:1.55;margin:9px 0;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);gap:16px;margin-top:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}aside{display:grid;gap:14px;align-content:start}canvas{display:block;width:100%;height:min(68vh,650px);min-height:315px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.hint,.caption{color:var(--muted);font-size:13px}.status{display:grid;gap:8px;margin:0}.status div{display:flex;justify-content:space-between;gap:10px}.status dt{color:var(--muted)}.status dd{margin:0;text-align:right}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:1px solid var(--line);background:#223447;color:var(--text);padding:9px 12px;border-radius:7px;font:inherit;cursor:pointer}button.primary{background:var(--teal);color:#0d2727;border-color:transparent;font-weight:600}button:disabled{opacity:.44;cursor:default}.angles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0}.angles div{background:#111b26;padding:8px;border-radius:7px}.angles dt{color:var(--muted);font-size:12px}.angles dd{margin:4px 0 0;font-size:23px;font-variant-numeric:tabular-nums}#message{min-height:1.5em;color:#f6cd9d;overflow-wrap:anywhere}#take{overflow-wrap:anywhere}#flash{display:none;position:fixed;inset:0;background:white;color:#101724;align-items:center;justify-content:center;font-size:clamp(45px,12vw,160px);font-weight:800;z-index:10}#flash.active{display:flex}#duration{font-variant-numeric:tabular-nums;color:var(--teal)}@media(max-width:820px){.layout{grid-template-columns:1fr}header{align-items:flex-start}canvas{height:55vh}}
+</style>
+<main>
+  <header><h1>TSC Motion Capture</h1><span class="caption" id="tracker">Connecting</span></header>
+  <div class="layout">
+    <section class="card"><div class="bar"><h2>Live mannequin</h2><span class="hint">Drag to orbit</span></div><canvas id="view" aria-label="Three-dimensional mannequin driven by the chest and right upper arm"></canvas><p id="modelStatus">Complete the mounting calibration to drive the mannequin.</p></section>
+    <aside>
+      <section class="card"><h2>IMU streams</h2><dl class="status"><div><dt>Chest orientation</dt><dd id="chest">Waiting</dd></div><div><dt>Chest acceleration and gyro</dt><dd id="raw">Waiting</dd></div><div><dt>Phone IMU</dt><dd id="phone">Waiting</dd></div><div><dt>Phone magnetic heading</dt><dd id="mag">Waiting</dd></div><div><dt>Chest battery</dt><dd id="battery">—</dd></div></dl></section>
+      <section class="card"><h2 id="calHeading">Mounting calibration</h2><p id="prompt"></p><p class="caption" id="guidance" role="status"></p><div class="controls"><button data-action="reset" id="reset">Reset calibration</button></div></section>
+      <section class="card"><div class="bar"><h2>Recording</h2><span id="duration"></span></div><p id="take">Start a take after calibration. Start the camera separately.</p><div class="controls"><button class="primary" data-action="start" id="start" disabled>Start recording</button><button data-action="mark" id="mark" disabled>Mark sync</button><button data-action="stop" id="stop" disabled>Stop</button></div><p class="caption">Bring the laptop screen into the camera frame when you mark sync.</p><p id="message" role="status"></p></section>
+      <section class="card"><h2>Right shoulder</h2><dl class="angles"><div><dt>Flexion</dt><dd id="flexion">—</dd></div><div><dt>Abduction</dt><dd id="abduction">—</dd></div><div><dt>Axial rotation</dt><dd id="rotation">—</dd></div></dl></section>
+    </aside>
+  </div>
+</main>
+<div id="flash" aria-hidden="true"></div>
+<script src="/rig.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+let pending=false, lastState=null, drawRig=null, modelError='';
+createRig(byId('view')).then(renderer=>{drawRig=renderer;renderer(null)}).catch(e=>{modelError=e.message;byId('modelStatus').textContent=modelError});
+function display(s) {
+  lastState=s;
+  byId('tracker').textContent=`Tracker ${s.tracker} · HyperIMU UDP ${s.laptop_ip||'laptop IP'}:5057`;
+  byId('chest').textContent=s.live[0]?'Live':s.tracker_state;
+  byId('raw').textContent=s.chest_raw?'Live':'Waiting';
+  byId('phone').textContent=s.live[1]?'Live':'Hold the phone still';
+  byId('mag').textContent=s.live[1]?(s.magnetic?'Correction active':'Correction paused'):'Waiting';
+  byId('battery').textContent=s.battery==null?'—':`${s.battery.toFixed(2)} V`;
+  byId('calHeading').textContent=s.stage<3?`Mounting calibration · ${s.stage+1}/3`:'Mounting calibration';
+  byId('prompt').textContent=s.prompt;
+  byId('guidance').textContent=s.guidance;
+  byId('modelStatus').textContent=modelError||(s.body?'Chest and right upper arm live':'Reference pose');
+  const angles=s.shoulder||[];
+  ['flexion','abduction','rotation'].forEach((id,i)=>byId(id).textContent=angles[i]===undefined?'—':`${angles[i].toFixed(1)}°`);
+  byId('duration').textContent=s.recording?`${s.elapsed.toFixed(1)} s` : '';
+  byId('take').textContent=s.recording?`${s.recording} · ${s.counts.chest_raw} chest / ${s.counts.phone_raw} phone samples`:(s.recent||'Start a take after calibration. Start the camera separately.');
+  byId('reset').disabled=pending||!!s.recording||s.calibrating||s.stage===0;
+  byId('start').disabled=pending||!!s.recording||s.stage!==3||!s.chest_raw||!s.live.every(Boolean);
+  byId('mark').disabled=byId('stop').disabled=pending||!s.recording;
+  if(s.error) byId('message').textContent=s.error;
+  if(drawRig) drawRig(s.body);
+}
+for(const button of document.querySelectorAll('[data-action]')) button.onclick=async()=>{
+  if(pending)return;
+  pending=true;
+  button.disabled=true;
+  const action=button.dataset.action;
+  try {
+    const result=await fetch(`/${action}`,{method:'POST'});
+    const data=await result.json();
+    if(!result.ok) throw Error(data.error);
+    byId('message').textContent=action==='mark'?`${data.event} at ${data.seconds.toFixed(3)} s`:'';
+    if(action==='mark') {
+      const flash=byId('flash');
+      flash.textContent=data.event.replace('_',' ');
+      flash.classList.add('active');
+      setTimeout(()=>flash.classList.remove('active'),450);
+    }
+  } catch(e) {byId('message').textContent=e.message;}
+  finally {pending=false;if(lastState)display(lastState);}
+};
+async function refresh() {
+  try { const r=await fetch('/state');if(!r.ok)throw Error();display(await r.json()); }
+  catch {byId('message').textContent='Recorder connection lost.';}
+  setTimeout(refresh,70);
+}
+refresh();
+</script>
+</html>

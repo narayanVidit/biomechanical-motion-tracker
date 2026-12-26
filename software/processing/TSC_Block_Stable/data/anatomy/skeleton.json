@@ -1,0 +1,19 @@
+{
+  "name": "BodyParts3D anatomical skeleton",
+  "height": 4.106,
+  "center": [
+    0,
+    0,
+    0
+  ],
+  "torso_pivot": [
+    0,
+    -0.105,
+    0.57
+  ],
+  "right_shoulder_pivot": [
+    0.412875,
+    -0.090235,
+    1.256064
+  ]
+}
