@@ -1,0 +1,31 @@
+{
+  "source": "imu_only",
+  "root": "stationary treadmill with modeled pelvis movement",
+  "inferred_gait": true,
+  "preview_frame": 435,
+  "markers": {
+    "Treadmill motion": 277,
+    "Jog preview": 435
+  },
+  "schema": 1,
+  "fps": 30,
+  "video_start_s": 0.0,
+  "sync": {
+    "scale": 1.0000000000000002,
+    "offset_s": 0.7659999999999982,
+    "anchors": [
+      [
+        18.3195576,
+        19.0855576
+      ],
+      [
+        171.8499194,
+        172.61591940000002
+      ]
+    ]
+  },
+  "alignment_method": "Estimated from correlated video and IMU motion",
+  "chest_imu_frames": 5206,
+  "arm_imu_frames": 5181,
+  "video_pose_frames": 0
+}

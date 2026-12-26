@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "video_start_s": 7.25,
+  "sync": {
+    "scale": 1.0,
+    "offset_s": -7.199691599999998,
+    "anchors": [
+      [
+        32.39,
+        25.190308400000003
+      ]
+    ]
+  },
+  "root": "fixed pelvis for treadmill",
+  "video_pose_frames": 1045,
+  "chest_imu_frames": 1740,
+  "arm_imu_frames": 1740,
+  "chest_weight": 0.6,
+  "arm_weight": 0.65
+}
