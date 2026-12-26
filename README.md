@@ -59,6 +59,4 @@ The first command exercises calibration, relative rotations, packet timing, reco
 
 **Vidit Narayan** · September–December 2026
 
-The project work included enclosure design, a literature review, hardware integration, firmware, software and testing.
-
 This repository documents an engineering prototype for motion visualization. Clinical use, respiratory measurement and validated joint-angle accuracy are outside the demonstrated scope. Private recordings and local network settings stay outside version control. See [asset credits and reuse](docs/development.md#asset-credits-and-reuse).
