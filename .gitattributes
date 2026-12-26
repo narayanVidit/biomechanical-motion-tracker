@@ -1,0 +1,14 @@
+* text=auto
+*.cmd text eol=crlf
+*.ino text eol=lf
+*.pde text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.f3d binary
+*.stl binary
+*.mp4 binary
+*.blend binary
+*.rig binary
+*.png binary
+*.obj -text linguist-vendored
+*.csv text eol=lf linguist-generated
