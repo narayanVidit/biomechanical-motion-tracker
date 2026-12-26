@@ -4,13 +4,13 @@
 
 ## September–October 2026 · Choosing a measurement
 
-The initial plan combined multiple body-mounted inertial sensors with a mask for respiratory sensing. Each new location added another enclosure, a wiring path and an alignment problem. The working demonstration focused on one question that could be tested with two instrumented segments, how the right upper arm rotates with respect to the chest. The [mask studies](../hardware/fusion/respiratory-concepts) preserve that earlier branch. No respiratory claims follow from the inertial trials.
+The initial plan combined multiple body-mounted inertial sensors with a mask for respiratory sensing. Each new location added another enclosure, a wiring path and an alignment problem. The prototype narrowed the problem to two segments. How does the right upper arm rotate relative to the chest? The [mask studies](../hardware/fusion/respiratory-concepts) preserve that earlier branch. No respiratory claims follow from the inertial trials.
 
 ## November · Fitting the wearable
 
-The chest design progressed through component-layout studies, strap guides and a shield-shaped shell. A previous shield base spanned about 192 mm and exceeded the available 150 mm build envelope. The [148 mm chest pair](../hardware/print/chest) brought the largest dimension under the limit. White PLA prints exposed fit issues at the buzzer, tactile switches and threaded insert pockets. The project keeps the [older meshes](../hardware/revisions) so the changes remain inspectable.
+The chest enclosure evolved into a shield-shaped shell with guides for the straps. A previous shield base spanned about 192 mm and exceeded the available 150 mm build envelope. The [148 mm chest pair](../hardware/print/chest) brought the largest dimension under the limit. White PLA prints exposed fit issues at the buzzer, tactile switches and threaded insert pockets. The project keeps the [older meshes](../hardware/revisions) so the changes remain inspectable.
 
-The arm concept placed a separate MPU6050 inside a [strapped housing](../hardware/print/arm). The wired connection through the 3.5 mm cable and connector assembly proved unreliable. Moving the arm measurement to a phone with HyperIMU made it possible to test relative orientation without relying on the cable. The phone introduced a separate clock, a different sample rate and a mount that can slip.
+The arm concept placed a separate MPU6050 inside a [strapped housing](../hardware/print/arm). The wired connection through the 3.5 mm cable and connector assembly proved unreliable. A smartphone running HyperIMU replaced the wired arm sensor and streamed motion data over Wi-Fi. The phone introduced a separate clock, a different sample rate and a mount that can slip.
 
 ## December · From two streams to a treadmill trial
 
@@ -20,7 +20,7 @@ The next step was to preserve the data behind the live display. The recorder wro
 
 Abrupt motion exposed chest yaw drift. The offline camera path uses visible torso landmarks to obtain a heading reference. The IMU-only path holds treadmill heading steady and estimates a plausible stride from periodic acceleration. That distinction matters when interpreting the animation.
 
-## After the demonstration · Enclosure access and networking
+## After the treadmill trial · Enclosure access and networking
 
 A closed enclosure made repeated USB access inconvenient. The [OTA build](../firmware/TSC_Tracker_OTA) adds wireless updates and a two-button recovery path. The USB-only firmware remains available as a baseline. When streams stalled on the home network, the mobile hotspot was more reliable in the project tests. The later Processing version separates UDP reception from rendering and exposes receive drops. These changes improve diagnosis, but the trials do not isolate the cause of each dropout.
 
