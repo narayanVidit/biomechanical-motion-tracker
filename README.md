@@ -4,11 +4,12 @@
 
 [Run the tracker](docs/setup.md) · [Explore the CAD](hardware/README.md) · [See the results](experiments/README.md) · [Watch the assembly](assembly/Tracker_Assembly.mp4)
 
-| Assembled chest unit | Base and strap mounts |
-|:--:|:--:|
-| ![White chest enclosure with central indicator, fasteners and strap slots](docs/images/closed.png) | ![Open chest base with mounting bosses, inserts and strap slots](docs/images/opened.png) |
+<p align="center">
+  <a href="docs/images/chest-unit-powered.webp"><img src="docs/images/chest-unit-powered.webp" width="46%" alt="Powered white chest unit with the red indicator lit and black straps attached"></a>
+  <a href="docs/images/chest-unit-interior.webp"><img src="docs/images/chest-unit-interior.webp" width="46%" alt="Open prototype with the ESP32 on perfboard, wiring and the 18650 cell"></a>
+</p>
 
-*Blender renders of the 148 mm enclosure. The [assembly scene](assembly/Tracker_Assembly.blend) uses the print meshes and illustrative internal components.*
+*The powered prototype and the [electronics inside the shell](hardware/README.md#the-assembled-prototype). See how to [mount the chest unit](docs/setup.md#mount-the-chest-unit).*
 
 ## What the prototype demonstrated
 
