@@ -26,9 +26,13 @@ if (!(Test-Path secrets.h)) { Copy-Item secrets.example.h secrets.h }
 
 For the USB-only sketch, copy its own template and fill `HOTSPOT_NAME`, `HOTSPOT_PASSWORD` and `AP_PASSWORD`. The USB-only build removes OTA capability if flashed over the update service. Do not upload a sketch until its settings are correct for your device.
 
+## Mount the chest unit
+
+Center the enclosure over the sternum with the indicator facing out. The upper straps pass over the shoulders and the side straps wrap around the torso. Check that the enclosure follows the chest when you turn. If the shell shifts independently, the tracker reads that movement as torso rotation.
+
 ## Connect the upper-arm sensor
 
-1. Secure the chest enclosure against the torso and the phone on the right upper arm between shoulder and elbow. Keep both mounts fixed throughout the session.
+1. Secure the phone on the right upper arm between shoulder and elbow. Keep both mounts fixed throughout the session.
 2. Join the laptop, phone and ESP32 to the same trusted local network. In HyperIMU select accelerometer and gyroscope, optionally adding magnetometer. Use CSV over UDP to the **laptop's IPv4 address on port 5057**. The accelerometer stream should include gravity.
 3. Open [TSC_Block_Stable.pde](../software/processing/TSC_Block_Stable/TSC_Block_Stable.pde) in Processing 4, Java mode. Keep the other tabs and the `data` folder beside it. Run the sketch and press **T** to enter the ESP32 address from Serial Monitor. Processing stores the address in a local `tracker-ip.txt`.
 4. Keep the phone still while the receiver identifies the sensor groups. Check for live chest and phone signals. The ESP32 can relay phone packets sent to its own port 5057 when direct delivery is unavailable. Pick one route.
