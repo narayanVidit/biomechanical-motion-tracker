@@ -5,11 +5,12 @@
 [Run the tracker](docs/setup.md) · [Explore the CAD](hardware/README.md) · [See the results](experiments/README.md) · [Watch the assembly](assembly/Tracker_Assembly.mp4)
 
 <p align="center">
-  <a href="docs/images/chest-unit-powered.webp"><img src="docs/images/chest-unit-powered.webp" width="46%" alt="Powered white chest unit with the red indicator lit and black straps attached"></a>
-  <a href="docs/images/chest-unit-interior.webp"><img src="docs/images/chest-unit-interior.webp" width="46%" alt="Open prototype with the ESP32 on perfboard, wiring and the 18650 cell"></a>
+  <a href="docs/images/chest-unit-powered.webp"><img src="docs/images/chest-unit-powered.webp" width="35%" alt="Powered white chest unit with the red indicator lit and black straps attached"></a>
+  <a href="docs/images/chest-unit-interior.webp"><img src="docs/images/chest-unit-interior.webp" width="35%" alt="Open prototype with the ESP32 on perfboard, wiring and the 18650 cell"></a>
+  <a href="docs/images/chest-harness-render.png"><img src="docs/images/chest-harness-render.png" width="26%" alt="Blender mannequin wearing the white tracker over the sternum with black shoulder and chest straps"></a>
 </p>
 
-*The powered prototype and the [electronics inside the shell](hardware/README.md#the-assembled-prototype). See how to [mount the chest unit](docs/setup.md#mount-the-chest-unit).*
+*The first two photos show the powered prototype and its [electronics](hardware/README.md#the-assembled-prototype). The Blender render shows how the [harness](docs/setup.md#mount-the-chest-unit) positions the tracker on the chest.*
 
 ## What the prototype demonstrated
 
