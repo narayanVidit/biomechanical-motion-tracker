@@ -4,7 +4,21 @@
 
 The tracker pairs a chest module with a smartphone on the right upper arm. The separate arm enclosure belongs to an earlier design that used a wired sensor.
 
+## The assembled prototype
+
+| Powered chest unit | Inside the enclosure |
+|:--:|:--:|
+| ![White printed shell with six screws, black straps and a lit indicator](../docs/images/chest-unit-powered.webp) | ![ESP32 on perfboard above the battery with the lid lifted](../docs/images/chest-unit-interior.webp) |
+
+Six screws hold the lid to the brass inserts in the base. With the lid lifted, the ESP32 is visible in the middle of the shell, the 18650 cell sits below it and the charging port faces the right edge.
+
 ## Print files
+
+| Lid and assembled shell | Base and strap mounts |
+|:--:|:--:|
+| ![Render of the chest enclosure with the lid fitted](../docs/images/closed.png) | ![Render of the empty base with mounting bosses, inserts and strap slots](../docs/images/opened.png) |
+
+*Blender renders of the 148 mm print meshes. The [assembly scene](../assembly/Tracker_Assembly.blend) uses illustrative electronics. The photographs above show the actual wiring.*
 
 Open STL meshes in millimetres. The sizes below are bounding boxes of the exported triangles in their saved orientation. The base and lid nest, so adding their heights does not give the assembled thickness.
 
