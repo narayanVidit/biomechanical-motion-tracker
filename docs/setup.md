@@ -28,6 +28,10 @@ For the USB-only sketch, copy its own template and fill `HOTSPOT_NAME`, `HOTSPOT
 
 ## Mount the chest unit
 
+<p align="center">
+  <a href="images/chest-harness-render.png"><img src="images/chest-harness-render.png" width="400" alt="Mannequin with the chest unit over the sternum and a smartphone on the right upper arm"></a>
+</p>
+
 Center the enclosure over the sternum with the indicator facing out. The upper straps pass over the shoulders and the side straps wrap around the torso. Check that the enclosure follows the chest when you turn. If the shell shifts independently, the tracker reads that movement as torso rotation.
 
 ## Connect the upper-arm sensor
