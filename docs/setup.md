@@ -2,6 +2,8 @@
 
 [Project overview](../README.md) · [Hardware](../hardware/README.md) · [Recording workflow](../software/capture/README.md)
 
+For a first build, check the [chest circuit and power connections](../hardware/README.md#chest-unit-circuit) before plugging in USB. The [HyperIMU installation guide](hyperimu.md) covers the Android phone, network settings and a live sensor test.
+
 ## Choose the firmware
 
 | Sketch | Intended use |
@@ -37,9 +39,9 @@ Center the enclosure over the sternum with the indicator facing out. The upper s
 ## Connect the upper-arm sensor
 
 1. Secure the phone on the right upper arm between shoulder and elbow. Keep both mounts fixed throughout the session.
-2. Join the laptop, phone and ESP32 to the same trusted local network. In HyperIMU select accelerometer and gyroscope, optionally adding magnetometer. Use CSV over UDP to the **laptop's IPv4 address on port 5057**. The accelerometer stream should include gravity.
+2. Join the laptop, phone and ESP32 to the same trusted local network. [Install and configure HyperIMU](hyperimu.md) with Accelerometer (including gravity), Gyroscope and optionally Magnetometer. Send CSV over UDP to the **laptop's IPv4 address on port 5057**.
 3. Open [TSC_Block_Stable.pde](../software/processing/TSC_Block_Stable/TSC_Block_Stable.pde) in Processing 4, Java mode. Keep the other tabs and the `data` folder beside it. Run the sketch and press **T** to enter the ESP32 address from Serial Monitor. Processing stores the address in a local `tracker-ip.txt`.
-4. Keep the phone still while the receiver identifies the sensor groups. Check for live chest and phone signals. The ESP32 can relay phone packets sent to its own port 5057 when direct delivery is unavailable. Pick one route.
+4. Tap the HyperIMU wheel to start streaming and keep the phone still while the receiver identifies the sensor groups. Check for live chest and phone signals. If the phone stays offline, see [connection checks and the optional ESP32 relay](hyperimu.md#troubleshooting).
 
 For recording, close Processing and launch [Start_Record.cmd](../software/capture/Start_Record.cmd). The recorder reuses the saved address or prompts for one. Its default browser dashboard runs at `http://127.0.0.1:8766`. Repeat the three poses in whichever receiver owns the session.
 

@@ -2,7 +2,7 @@
 
 **How much of an arm swing comes from the shoulder, and how much comes from the torso turning with it?** This wearable estimates the orientation of the right upper arm relative to the chest. An ESP32 reads a chest-mounted MPU6050. A phone on the upper arm provides a second inertial stream through HyperIMU. Both streams reach a laptop over local Wi-Fi.
 
-[Run the tracker](docs/setup.md) · [Explore the CAD](hardware/README.md) · [See the results](experiments/README.md) · [Watch the assembly](assembly/Tracker_Assembly.mp4)
+[Run the tracker](docs/setup.md) · [Circuit diagram](hardware/README.md#chest-unit-circuit) · [Install HyperIMU](docs/hyperimu.md) · [Explore the CAD](hardware/README.md) · [See the results](experiments/README.md) · [Watch the assembly](assembly/Tracker_Assembly.mp4)
 
 <p align="center">
   <a href="docs/images/chest-unit-powered.webp"><img src="docs/images/chest-unit-powered.webp" width="32%" alt="Powered white chest unit with the red indicator lit and black straps attached"></a>
@@ -48,7 +48,8 @@ The first command exercises calibration, relative rotations, packet timing, reco
 
 | Area | Start here |
 |---|---|
-| Electronics and fabrication | [Components, GPIO assignments, dimensions and design revisions](hardware/README.md) |
+| Electronics and fabrication | [Chest circuit and wiring checks](hardware/README.md#chest-unit-circuit) · [Components, pin map and CAD](hardware/README.md) |
+| Right-arm sensor | [HyperIMU installation, network settings and live test](docs/hyperimu.md) |
 | Firmware | [ESP32 with OTA](firmware/TSC_Tracker_OTA), [USB-only baseline](firmware/TSC_Tracker) and [raw sensor test](firmware/MPU6050_Raw_Test) |
 | Live visualization | [Processing sketch](software/processing/TSC_Block_Stable) and [guided setup](docs/setup.md) |
 | Signal processing | [Coordinate frames, calibration, quaternion math and packet format](docs/methods.md) |
